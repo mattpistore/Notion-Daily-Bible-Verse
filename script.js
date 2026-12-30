@@ -1,35 +1,26 @@
+const API_URL = "https://daily-bible-verse.mattpistore.workers.dev";
 
-* {
-  box-sizing: border-box;
+async function loadDailyVerse() {
+  const verseElement = document.querySelector(".verse");
+  const referenceElement = document.querySelector(".reference span:last-child");
+
+  try {
+    const response = await fetch(API_URL);
+
+    if (!response.ok) {
+      throw new Error("Erro ao buscar versículo");
+    }
+
+    const data = await response.json();
+
+    verseElement.textContent = `“${data.content}”`;
+    referenceElement.textContent = data.reference;
+
+  } catch (error) {
+    console.error("Erro ao carregar versículo:", error);
+    verseElement.textContent = "Não foi possível carregar o versículo.";
+    referenceElement.textContent = "";
+  }
 }
 
-body {
-  margin: 0;
-  padding: 12px;
-  background: transparent;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: inherit;
-}
-
-.verse {
-  font-size: 17px;
-  line-height: 1.5;
-  font-weight: 500;
-  margin: 0 0 12px 0;
-}
-
-.reference {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 13px;
-  opacity: 0.75;
-}
-
-.line {
-  width: 22px;
-  height: 2px;
-  background-color: #85CED1;
-  flex-shrink: 0;
-  border-radius: 2px;
-}
+loadDailyVerse();
