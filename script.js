@@ -1,3 +1,4 @@
+
 const API_URL = "https://daily-bible-verse.mattpistore.workers.dev";
 
 async function loadDailyVerse() {
